@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae - Guido Gentile</title>
+    <style>
+        body {
+            font-family: 'Georgia', serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a1a;
+            color: #f5f5f5;
+        }
+        header {
+            background-color: #3e3e3e;
+            color: #f5f5f5;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3em;
+            letter-spacing: 2px;
+            font-weight: bold;
+            color: #e6b97f;
+        }
+        header p {
+            font-size: 1.5em;
+            margin: 5px 0;
+            color: #e6b97f;
+        }
+        .container {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            padding: 40px;
+            gap: 20px;
+        }
+        .content {
+            width: 70%;
+        }
+        .sidebar {
+            width: 28%;
+            text-align: center;
+            background-color: #2a2a2a;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #444;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+        .sidebar img {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            margin: 15px 0;
+            cursor: pointer;
+            border: 3px solid #e6b97f;
+            transition: transform 0.3s ease;
+        }
+        .sidebar img:hover {
+            transform: scale(1.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content-wrapper {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+            max-height: 80%;
+            animation-name: fade;
+            animation-duration: 0.5s;
+        }
+
+        #modalImage {
+            width: auto;
+            max-width: 100%;
+            height: auto;
+            max-height: 100%;
+            display: block;
+            border-radius: 5px;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: #f1f1f1;
+            font-size: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            animation-name: fade;
+            animation-duration: 0.5s;
+        }
+
+        .modal-close:hover,
+        .modal-close:focus {
+            color: #bbb;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        @keyframes fade {
+            from {opacity: .4;}
+            to {opacity: 1;}
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #e6b97f;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #e6b97f;
+            padding-bottom: 5px;
+        }
+        .info p, .info li {
+            margin: 10px 0;
+            font-size: 1.2em;
+            line-height: 1.6;
+        }
+        .info ul {
+            list-style-position: outside;
+            padding-left: 20px;
+        }
+        .info ul li {
+            margin-bottom: 8px;
+        }
+        .info a {
+            color: #e6b97f;
+            text-decoration: none;
+        }
+        .info a:hover {
+            text-decoration: underline;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            margin-top: 10px;
+        }
+        .skills-container .skill-category {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .skills-container .skill-category h4 {
+            color: #f5f5f5;
+            margin-bottom: 8px;
+            font-size: 1.3em;
+        }
+        .skills-container .skill {
+            background-color: #e6b97f;
+            color: #1a1a1a;
+            margin: 5px;
+            padding: 10px 18px;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .skills-container .skill:hover {
+            transform: scale(1.05);
+            background-color: rgb(207, 168, 96);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #3e3e3e;
+            color: #f5f5f5;
+            font-size: 1.1em;
+            margin-top: 40px;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+        }
+        footer p {
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                padding: 20px;
+            }
+            .content, .sidebar {
+                width: 100%;
+            }
+            header h1 {
+                font-size: 2.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Guido Gentile</h1>
+        <p>IT Specialist - Software Developer</p>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <section id="summary">
+                <h2 class="section-title">Summary</h2>
+                <div class="info">
+                    <p>Highly motivated IT Specialist with a recent Bachelor's degree in IT and 2+ years of hands-on experience in software development. Proficient in Python, JavaScript, and database management, with a strong foundation in creating and maintaining web applications. Eager to contribute technical skills and innovative solutions in a dynamic team environment.</p>
+                </div>
+            </section>
+
+            <section id="personal-info">
+                <h2 class="section-title">Personal Information</h2>
+                <div class="info">
+                    <p><strong>Email:</strong> <a href="mailto:guidovgentile@gmail.com">guidovgentile@gmail.com</a></p>
+                    <p><strong>Phone:</strong> <a href="tel:+5492617075411">+54 9 261 707 5411</a></p>
+                    <p><strong>Location:</strong> Mendoza, Argentina</p>
+                    <p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/guido-gentile-3aa01824a" target="_blank">linkedin.com/in/GuidoGentile</a></p>
+                    <p><strong>GitHub:</strong> <a href="https://github.com/GuidoGentile1" target="_blank">github.com/GuidoGentile1</a></p>
+                </div>
+            </section>
+
+            <section id="education">
+                <h2 class="section-title">Education</h2>
+                <div class="info">
+                    <p><strong>Degree:</strong> Bachelor's in IT</p>
+                    <p><strong>University:</strong> Florida National University - Miami, FL, USA</p>
+                    <p><strong>Graduation Year:</strong> 2024</p>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2 class="section-title">Professional Experience</h2>
+                <div class="info">
+                    <p><strong>Company:</strong> Empresa Adal S.A - Mendoza, Argentina</p>
+                    <p><strong>Position:</strong> Software Developer</p>
+                    <p><strong>Period:</strong> 2022 – December 2024</p>
+                    <p><strong>Responsibilities:</strong></p>
+                    <ul>
+                        <li>Developed and maintained responsive web applications using HTML, CSS, JavaScript, and Python.</li>
+                        <li>Collaborated in an Agile team to design, implement, and test new software features.</li>
+                        <li>Managed SQL databases, including schema design, querying, and performance tuning.</li>
+                        <li>Participated in code reviews, ensuring adherence to coding standards and best practices.</li>
+                        <li>Contributed to the full software development lifecycle (SDLC) from requirements gathering to deployment.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="skills">
+                <h2 class="section-title">Skills</h2>
+                <div class="skills-container">
+                    <div class="skill-category">
+                        <h4>Programming Languages</h4>
+                        <div class="skill">HTML</div>
+                        <div class="skill">CSS</div>
+                        <div class="skill">JavaScript</div>
+                        <div class="skill">Python</div>
+                        <div class="skill">SQL</div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Frameworks & Libraries</h4>
+                        <div class="skill">React</div>
+                        <div class="skill">Node.js</div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Databases</h4>
+                        <div class="skill">MySQL</div>
+                        <div class="skill">PostgreSQL</div>
+                    </div>
+                    <div class="skill-category">
+                        <h4>Tools & Methodologies</h4>
+                        <div class="skill">Git & GitHub</div>
+                        <div class="skill">Agile/Scrum</div>
+                        <div class="skill">VS Code</div>
+                        <div class="skill">REST APIs</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2 class="section-title">Projects</h2>
+                <div class="info">
+                    <p><strong>Personal CV Website</strong></p>
+                    <p>This interactive online curriculum vitae, built with HTML, CSS, and JavaScript to showcase skills and experience in a web format.</p>
+                    <p><em>Technologies: HTML, CSS, JavaScript</em></p>
+                    <p><a href="https://github.com/GuidoGentile1?tab=repositories" target="_blank">View on GitHub</a></p>
+                    <br>
+                    <p><strong>Project</strong></p>
+                    <p>Brief description of the project, your role, and key features or achievements.</p>
+                    <p><em>Technologies: HTML5, CSS3, JavaScript, etc.</em></p>
+                    <p><a href="https://github.com/GuidoGentile1/GuidoPassKey" target="_blank">View Project</a></p>
+                </div>
+            </section>
+
+             <section id="languages">
+                <h2 class="section-title">Languages</h2>
+                <div class="info">
+                    <p><strong>Spanish:</strong> Native</p>
+                    <p><strong>English:</strong> Professional</p>
+                    <p><strong>Dutch:</strong> Intermediate</p>
+                </div>
+            </section>
+        </div>
+
+        <aside class="sidebar">
+            <h3>Showcase</h3>
+            <p style="font-size: 0.9em; color: #ccc; margin-bottom:15px;"></p>
+            <img src="photo1.jpg" alt="Project Alpha Screenshot" onclick="openModal(this.src)">
+            <img src="photo2.jpg" alt="Web Application Interface" onclick="openModal(this.src)">
+            <img src="photo3.jpg" alt="Database Schema Design" onclick="openModal(this.src)">
+            <img src="photo4.jpg" alt="Mobile Responsive View" onclick="openModal(this.src)">
+        </aside>
+    </div>
+
+    <div class="modal" id="imageModal">
+        <span class="modal-close" onclick="closeModal()">&times;</span>
+        <img id="modalImage" src="" alt="Enlarged Image">
+    </div>
+
+    <footer>
+        <p>© 2025 Guido Gentile - All rights reserved</p>
+    </footer>
+
+    <script>
+        function openModal(imageSrc) {
+            const modal = document.getElementById("imageModal");
+            const modalImgElement = document.getElementById("modalImage");
+            
+            modalImgElement.src = imageSrc;
+            modal.style.display = "flex"; 
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("imageModal");
+            modal.style.display = "none";
+        }
+
+        console.log("Curriculum loaded successfully.");
+    </script>
+</body>
+</html>
